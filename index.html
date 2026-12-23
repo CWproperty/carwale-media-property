@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CarWale Media Properties</title>
+<meta name="claude:search" content="Showcase of CarWale advertising properties. Pick a property such as wallpaper, ticker or cube banner and watch how it looks on desktop and mobile.">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#14213d;--mute:#667085;--line:#e4e7ec;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f131b;--card:#181e2a;--ink:#eef1f7;--mute:#9aa4b8;--line:#2b3344;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f131b;--card:#181e2a;--ink:#eef1f7;--mute:#9aa4b8;--line:#2b3344;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:#0a2a55;color:#fff;padding:16px 24px;border-bottom:4px solid #d9242b;font-size:20px;font-weight:700}
+.app{display:flex;flex-wrap:wrap;gap:24px;padding:24px;align-items:flex-start;max-width:1400px;margin:auto}
+nav{flex:1 1 220px;max-width:250px;display:grid;gap:4px}
+main{flex:999 1 320px;min-width:0}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 14px;text-align:left}
+button.on{background:#d9242b;border-color:#d9242b;color:#fff;font-weight:600}
+h1{font-size:24px;margin:0}main>p{color:var(--mute);margin:2px 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:16px}.bar div{display:flex;flex-wrap:wrap;gap:8px}
+#stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+#stage>*{display:block;max-width:100%;border:1px solid var(--line);border-radius:10px}
+.d{width:100%;height:auto}.m{width:auto;height:auto;max-height:640px}
+</style></head><body>
+<header>CarWale Media Properties</header>
+<div class="app"><nav id="nav"></nav><main>
+<h1 id="title"></h1><p id="info"></p>
+<div class="bar"><div id="dev"></div><div id="type"></div></div>
+<div id="stage"></div>
+</main></div>
+<script>
+const P=[["Homepage Wallpaper", "The first thing users see on the homepage.", ["Static", "GIF", "Webcast"], [["media/image20.jpg", 0, "d", "Static"], ["media/image22.jpg", 0, "d", "Static"], ["media/image21.jpg", 0, "m", "Static"], ["media/media1.mp4", 1, "d", "GIF"], ["media/media2.mp4", 1, "m", "GIF"], ["media/media4.mp4", 1, "d", "Webcast"], ["media/media3.mp4", 1, "m", "Webcast"]]], ["Special Feature", "Highlights features and offers right below the wallpaper.", ["Static", "Webcast"], [["media/image31.jpg", 0, "m", "Static"], ["media/image32.jpg", 0, "d", "Static"], ["media/media5.mp4", 1, "m", "Webcast"], ["media/media6.mp4", 1, "d", "Webcast"]]], ["Ticker", "Stays in view as the user scrolls.", ["Static", "Countdown"], [["media/ticker-desktop.jpg", 0, "d", "Static"], ["media/ticker-mobile.jpg", 0, "m", "Static"], ["media/image44.jpg", 0, "m", "Countdown"], ["media/image45.jpg", 0, "d", "Countdown"]]], ["Sponsored Comparison", "Your model in front of users comparing cars.", [], [["media/image51.jpg", 0, "m", "Sample"], ["media/image52.jpg", 0, "d", "Sample"]]], ["Contextual Banner", "Placed on relevant model pages.", [], [["media/media7.mp4", 1, "d", "Sample"], ["media/image58.jpg", 0, "m", "Sample"]]], ["3D Cube Banner", "Rotating 3D format carrying four messages.", [], [["media/cube-desktop.mp4", 1, "d", "Sample"], ["media/cube-mobile.mp4", 1, "m", "Sample"]]], ["Intent Card", "A mobile-exclusive property.", [], [["media/image68.jpg", 0, "m", "Sample"], ["media/image70.jpg", 0, "m", "Sample"], ["media/image69.jpg", 0, "m", "Sample"]]], ["Trending Search Bar", "Visible where users begin their search.", [], [["media/image75.jpg", 0, "m", "Sample"], ["media/image73.jpg", 0, "d", "Sample"]]], ["Skinning", "The website takes on your brand\u2019s theme.", [], [["media/media11.mp4", 1, "m", "Sample"], ["media/media10.mp4", 1, "d", "Sample"]]], ["Doodle", "An eye-catching highlight next to the logo.", [], [["media/media12.mp4", 1, "m", "Sample"], ["media/media13.mp4", 1, "d", "Sample"]]], ["Dealer Locator & Virtual Showroom", "A complete dealer showroom on CarWale.", [], [["media/media14.mp4", 1, "d", "Sample"], ["media/image118.jpg", 0, "m", "Sample"], ["media/image122.jpg", 0, "m", "Sample"], ["media/image120.jpg", 0, "m", "Sample"], ["media/image119.jpg", 0, "m", "Sample"]]]];
+let i=0,v=0,dev='d';
+const $=id=>document.getElementById(id);
+function btns(id,list,cur,fn){$(id).replaceChildren(...list.map((t,k)=>{const b=document.createElement('button');b.textContent=t;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);draw()};return b}))}
+function draw(){
+const [name,info,types,items]=P[i],type=types[v];
+let l=items.filter(x=>!type||x[3]===type);
+const devs=['d','m'].filter(d=>l.some(x=>x[2]===d));
+const cur=devs.includes(dev)?dev:devs[0];
+btns('nav',P.map(p=>p[0]),i,k=>{i=k;v=0});
+btns('dev',devs.map(d=>d==='d'?'Desktop':'Mobile'),devs.indexOf(cur),k=>{dev=devs[k]});
+btns('type',types,v,k=>{v=k});
+$('title').textContent=name;$('info').textContent=info;
+$('stage').innerHTML=l.filter(x=>x[2]===cur).map(([u,vid,d])=>vid?`<video class="${d}" src="${u}" autoplay muted loop playsinline controls></video>`:`<img class="${d}" src="${u}" alt="${name}">`).join('');
+}
+draw();
+</script></body></html>
