@@ -52,7 +52,7 @@ btns('nav',P.map(p=>p[0]),i,k=>{i=k;v=0});
 btns('dev',devs.map(d=>d==='d'?'Desktop':'Mobile'),devs.indexOf(cur),k=>{dev=devs[k]});
 btns('type',types,v,k=>{v=k});
 $('title').textContent=name;const [def,place,ds,ms,best]=S[name];$('info').textContent=def;$('best').querySelector('span').textContent=best;
-$('spec').innerHTML=[['Placement',place,'full'],['Desktop size',ds],['Mobile size',ms]].filter(([a])=>a==='Placement'||!['Trending Search Bar','Skinning','Dealer Locator & Virtual Showroom'].includes(name)).map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('spec').innerHTML=[['Placement',place,'full'],['Desktop size',ds],['Mobile size',ms]].filter(([a])=>a==='Placement'||!['Intent Card','Trending Search Bar','Skinning','Dealer Locator & Virtual Showroom'].includes(name)).map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 $('stage').innerHTML=l.filter(x=>x[2]===cur).map(([u,vid,d])=>vid?`<video class="${d}" src="${u}" autoplay muted loop playsinline controls></video>`:`<img class="${d}" src="${u}" alt="${name}">`).join('');
 }
 draw();
