@@ -18,17 +18,22 @@ h1{font-size:24px;margin:0}main>p{color:var(--mute);margin:2px 0 16px}
 .bar{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:16px}.bar div{display:flex;flex-wrap:wrap;gap:8px}
 #stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
 #stage>*{display:block;max-width:100%;border:1px solid var(--line);border-radius:10px}
-main>#info{color:var(--ink);font-size:16px;line-height:1.65;max-width:75ch;margin:10px 0 14px}
-main>#best{color:var(--ink);background:var(--card);border-left:4px solid #d9242b;padding:10px 16px;max-width:75ch;margin:0 0 14px}#best b{display:block}
-#spec{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}#spec div{flex:1 1 200px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}#spec dt{color:var(--mute);font-size:13px}#spec dd{margin:0;font-weight:600}
+main #info{color:var(--ink);font-size:16px;line-height:1.65;max-width:75ch;margin:10px 0 14px}
+main #unused{color:var(--ink);background:var(--card);border-left:4px solid #d9242b;padding:10px 16px;max-width:75ch;margin:0 0 14px}#best b{display:block}
+#spec dt{color:var(--mute);font-size:13px}#spec dd{margin:0;font-weight:600}
 .d{width:100%;height:auto}.m{width:auto;height:auto;max-height:640px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;margin:12px 0 16px}
+main .head #info{margin:0;max-width:68ch}.head .bar{margin:18px 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-top:3px solid #d9242b;border-radius:12px;padding:4px 18px}
+#spec{margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+#spec div,.panel #best{padding:11px 0;border-bottom:1px solid var(--line)}#spec .full{grid-column:1/-1}
+.panel #best{margin:0;border:0}
+#spec dt,#best b{display:block;color:var(--mute);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}#spec dd{margin:0;font-weight:600}
+@media(max-width:1000px){.head{grid-template-columns:minmax(0,1fr);gap:0}.panel{order:-1;margin-bottom:16px}.head>div{min-width:0}}
 </style></head><body>
 <header>CarWale Media Properties</header>
 <div class="app"><nav id="nav"></nav><main>
-<h1 id="title"></h1><p id="info"></p>
-<p id="best"><b>Best suited for</b> <span></span></p>
-<dl id="spec"></dl>
-<div class="bar"><div id="dev"></div><div id="type"></div></div>
+<h1 id="title"></h1><div class="head"><div><p id="info"></p><div class="bar"><div id="dev"></div><div id="type"></div></div></div><aside class="panel"><dl id="spec"></dl><p id="best"><b>Best suited for</b> <span></span></p></aside></div>
 <div id="stage"></div>
 </main></div>
 <script>
@@ -47,7 +52,7 @@ btns('nav',P.map(p=>p[0]),i,k=>{i=k;v=0});
 btns('dev',devs.map(d=>d==='d'?'Desktop':'Mobile'),devs.indexOf(cur),k=>{dev=devs[k]});
 btns('type',types,v,k=>{v=k});
 $('title').textContent=name;const [def,place,ds,ms,best]=S[name];$('info').textContent=def;$('best').querySelector('span').textContent=best;
-$('spec').innerHTML=[['Placement',place],['Desktop size',ds],['Mobile size',ms]].filter(([a])=>a==='Placement'||!['Trending Search Bar','Skinning','Dealer Locator & Virtual Showroom'].includes(name)).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+$('spec').innerHTML=[['Placement',place,'full'],['Desktop size',ds],['Mobile size',ms]].filter(([a])=>a==='Placement'||!['Trending Search Bar','Skinning','Dealer Locator & Virtual Showroom'].includes(name)).map(([a,b,c])=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
 $('stage').innerHTML=l.filter(x=>x[2]===cur).map(([u,vid,d])=>vid?`<video class="${d}" src="${u}" autoplay muted loop playsinline controls></video>`:`<img class="${d}" src="${u}" alt="${name}">`).join('');
 }
 draw();
